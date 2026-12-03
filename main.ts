@@ -9,6 +9,12 @@ import { join } from "node:path";
 const ENTRY =
   "This comb doubles as a scalp massager and beard groomer, perfect for keeping your head feeling great even without hair!";
 
+// The bounty gate rejects an entry that is empty or over 199 characters,
+// so refuse to write one instead of shipping a bad file.
+if (ENTRY.length === 0 || ENTRY.length > 199) {
+  throw new Error(`entry is ${ENTRY.length} chars; limit is 199`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.txt");
